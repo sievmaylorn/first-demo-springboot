@@ -21,6 +21,7 @@ public class ProductController {
         this.productService = productService;
     }
 
+    // get all products
     @GetMapping
     public List<Product> getAllProducts() {
         return productService.getAllProducts();
@@ -30,6 +31,24 @@ public class ProductController {
     @GetMapping("/{id}")
     public Product getProductById(@PathVariable Long id) {
         return productService.getProductById(id);
+    }
+
+    // Add product
+    @GetMapping("/add")
+    public Product addProduct(Product product) {
+        return productService.addProduct(product);
+    }
+
+    // Update product
+    @GetMapping("/update/{id}")
+    public Product updateProduct(@PathVariable Long id, Product updatedProduct) {
+        return productService.updateProductById(id, updatedProduct);
+    }
+
+    // Delete product
+    @GetMapping("/delete/{id}")
+    public void deleteProduct(@PathVariable Long id) {
+        productService.deleteProduct(id);
     }
 
 

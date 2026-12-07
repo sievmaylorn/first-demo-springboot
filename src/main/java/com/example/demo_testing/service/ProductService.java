@@ -34,4 +34,49 @@ public class ProductService {
                 .findFirst()
                 .orElse(null);
     }
+
+    public Product addProduct(Product product) {
+        long newId = products.stream()
+                .mapToLong(Product::getId)
+                .max()
+                .orElse(0) + 1;
+
+        product.setId(newId);
+        products.add(product);
+
+        return product;
+    }
+
+    // Update product
+    public Product updateProduct(Long id, Product updatedProduct) {
+        Product existingProduct = getProductById(id);
+        if (existingProduct != null) {
+            existingProduct.setName(updatedProduct.getName());
+            existingProduct.setPrice(updatedProduct.getPrice());
+        }
+        return existingProduct;
+    }
+
+    // Delete product
+    public boolean deleteProduct(Long id) {
+        Product productToDelete = getProductById(id);
+        if (productToDelete != null) {
+            products.remove(productToDelete);
+            return true;
+        }
+        return false;
+    }
+
+    // Update by ID
+    public Product updateProductById(Long id, Product updatedProduct) {
+        Product existingProduct = getProductById(id);
+        if (existingProduct != null) {
+            existingProduct.setName(updatedProduct.getName());
+            existingProduct.setPrice(updatedProduct.getPrice());
+            return existingProduct;
+        }
+        return null;
+    }
+
+
 }
