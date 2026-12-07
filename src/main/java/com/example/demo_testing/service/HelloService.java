@@ -12,4 +12,8 @@ public class HelloService {
     public String getName(){
         return "My name is Lorn Sievmay";
     }
+
+    public String getAge(){
+        return "My age is 20";
+    }
 }

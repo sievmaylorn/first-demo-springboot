@@ -25,4 +25,10 @@ public class HelloController {
     public String getName(){
         return helloService.getName();
     }
+
+    @GetMapping("/age")
+    public String getAge(){
+        return helloService.getAge();
+    }
+
 }
