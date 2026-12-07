@@ -1,4 +1,4 @@
-package com.example.demo_testing;
+package com.example.demo_testing.service;
 
 import org.springframework.stereotype.Service;
 
@@ -15,5 +15,9 @@ public class HelloService {
 
     public String getAge(){
         return "My age is 20";
+    }
+
+    public String getAddress(){
+        return "My address is Phnom Penh";
     }
 }
